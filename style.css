@@ -1,0 +1,139 @@
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { height: 100%; }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", sans-serif;
+  background: #ececee;
+  color: #111;
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+  overscroll-behavior: none;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+button {
+  font: inherit;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+  min-height: 44px;
+  padding: 6px 10px;
+  border-radius: 10px;
+}
+button:active { background: rgba(0,0,0,.07); }
+button:disabled { opacity: .3; }
+button:focus-visible { outline: 2px solid #0a84ff; outline-offset: 2px; }
+
+/* 上部 */
+#topbar {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: calc(4px + env(safe-area-inset-top)) 14px 4px;
+  background: #fff;
+  border-bottom: 1px solid #dddde0;
+  flex: none;
+}
+.app-name { font-weight: 700; font-size: 17px; letter-spacing: .02em; }
+.top-actions { display: flex; gap: 2px; }
+.top-actions button { font-size: 15px; display: flex; align-items: center; gap: 3px; }
+.btn-label { font-size: 13px; }
+
+/* 中央 */
+#stage {
+  flex: 1; min-height: 0;
+  position: relative;
+  display: flex; align-items: center; justify-content: center;
+  overflow: hidden;
+}
+#page {
+  background: #fff;
+  box-shadow: 0 2px 14px rgba(0,0,0,.18);
+  touch-action: none;
+  display: block;
+}
+#emptyState {
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 14px; padding: 24px; text-align: center;
+  pointer-events: none;
+}
+#emptyState[hidden] { display: none; }
+#emptyPick {
+  pointer-events: auto;
+  display: flex; flex-direction: column; align-items: center; gap: 6px;
+  padding: 26px 34px;
+  border: 2px dashed #c4c4c9; border-radius: 18px;
+  background: rgba(255,255,255,.75);
+}
+.empty-plus { font-size: 30px; line-height: 1; color: #555; }
+.empty-main { font-size: 18px; font-weight: 700; }
+.empty-sub { font-size: 13px; color: #666; }
+#installHint { font-size: 12px; color: #777; margin: 0; max-width: 320px; line-height: 1.5; }
+#toast {
+  position: absolute; left: 50%; bottom: 18px; transform: translateX(-50%);
+  background: rgba(20,20,22,.92); color: #fff;
+  font-size: 14px; padding: 10px 16px; border-radius: 999px;
+  max-width: calc(100% - 32px); text-align: center;
+  pointer-events: none; z-index: 5;
+}
+
+/* 選択中ツールバー */
+#selBar {
+  position: fixed; left: 50%; transform: translateX(-50%);
+  bottom: calc(76px + env(safe-area-inset-bottom));
+  display: flex; gap: 2px;
+  background: #fff; border: 1px solid #dddde0; border-radius: 999px;
+  box-shadow: 0 4px 18px rgba(0,0,0,.16);
+  padding: 4px; z-index: 6;
+  max-width: calc(100vw - 16px);
+}
+#selBar[hidden] { display: none; }
+#selBar button { font-size: 14px; padding: 6px 11px; border-radius: 999px; white-space: nowrap; }
+#selBar .danger { color: #d70015; }
+
+/* 下部 */
+#bottombar {
+  flex: none;
+  display: flex; gap: 6px; align-items: stretch;
+  padding: 8px 10px calc(8px + env(safe-area-inset-bottom));
+  background: #fff;
+  border-top: 1px solid #dddde0;
+}
+#bottombar button {
+  flex: 1; font-size: 15px; font-weight: 600;
+  background: #f2f2f4; border-radius: 12px;
+  padding: 10px 4px;
+}
+#bottombar button:active { background: #e2e2e6; }
+#bottombar .primary { background: #111; color: #fff; flex: 1.25; }
+#bottombar .primary:active { background: #333; }
+#bottombar .primary:disabled { opacity: .45; }
+
+/* トリミング */
+#cropOverlay {
+  position: fixed; inset: 0; z-index: 20;
+  background: #111;
+  display: flex; flex-direction: column;
+}
+#cropOverlay[hidden] { display: none; }
+.crop-top {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: calc(6px + env(safe-area-inset-top)) 12px 6px;
+  color: #fff;
+}
+.crop-top button { color: #fff; font-size: 16px; min-width: 88px; }
+.crop-top button:active { background: rgba(255,255,255,.15); }
+.crop-title { font-weight: 700; }
+.crop-done { font-weight: 700; text-align: right; }
+#cropCancel { text-align: left; }
+#cropStage { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; }
+#cropCanvas { touch-action: none; display: block; }
+.crop-bottom {
+  display: flex; align-items: center; gap: 12px;
+  padding: 8px 16px calc(10px + env(safe-area-inset-bottom));
+  color: #ccc;
+}
+.crop-bottom button { color: #fff; background: rgba(255,255,255,.14); border-radius: 10px; font-size: 14px; }
+.crop-hint { font-size: 12px; }

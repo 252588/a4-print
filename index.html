@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>A4 Print</title>
+<meta name="description" content="写真をA4に並べて、印刷用の1枚の画像として保存する専用ツール">
+<meta name="theme-color" content="#ffffff">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="A4 Print">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="topbar">
+  <div class="app-name">A4 Print</div>
+  <div class="top-actions">
+    <button id="undoBtn" type="button" aria-label="元に戻す" disabled><span aria-hidden="true">↩</span><span class="btn-label">戻す</span></button>
+    <button id="redoBtn" type="button" aria-label="やり直す" disabled><span aria-hidden="true">↪</span><span class="btn-label">やり直す</span></button>
+  </div>
+</header>
+
+<main id="stage">
+  <canvas id="page" aria-label="A4キャンバス"></canvas>
+  <div id="emptyState">
+    <button id="emptyPick" type="button">
+      <span class="empty-plus" aria-hidden="true">＋</span>
+      <span class="empty-main">写真を選ぶ</span>
+      <span class="empty-sub">複数選択できます。A4に自動で並びます</span>
+    </button>
+    <p id="installHint" hidden>Safariの共有ボタン →「ホーム画面に追加」で、アプリとして起動できます</p>
+  </div>
+  <div id="toast" role="status" aria-live="polite" hidden></div>
+</main>
+
+<div id="selBar" hidden>
+  <button id="cropBtn" type="button">トリミング</button>
+  <button id="rotateBtn" type="button">回転</button>
+  <button id="frontBtn" type="button">前面へ</button>
+  <button id="backBtn" type="button">背面へ</button>
+  <button id="deleteBtn" type="button" class="danger">削除</button>
+</div>
+
+<footer id="bottombar">
+  <button id="addBtn" type="button"><span aria-hidden="true">＋</span> 写真追加</button>
+  <button id="layoutBtn" type="button">自動整列</button>
+  <button id="orientBtn" type="button" aria-label="A4の縦横を切り替える">縦 ⇄ 横</button>
+  <button id="saveBtn" type="button" class="primary">保存</button>
+</footer>
+
+<div id="cropOverlay" hidden>
+  <div class="crop-top">
+    <button id="cropCancel" type="button">キャンセル</button>
+    <div class="crop-title">トリミング</div>
+    <button id="cropDone" type="button" class="crop-done">完了</button>
+  </div>
+  <div id="cropStage"><canvas id="cropCanvas"></canvas></div>
+  <div class="crop-bottom">
+    <button id="cropReset" type="button">全体に戻す</button>
+    <span class="crop-hint">枠をドラッグで移動、四隅で大きさ変更</span>
+  </div>
+</div>
+
+<input id="fileInput" type="file" accept="image/*" multiple hidden>
+<script src="app.js"></script>
+</body>
+</html>
