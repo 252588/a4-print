@@ -1,5 +1,5 @@
 /* A4 Print Service Worker — 初回読み込み後はオフラインで起動できる */
-const CACHE = 'a4-print-v1';
+const CACHE = 'a4-print-v2';
 const ASSETS = [
   './',
   'index.html',

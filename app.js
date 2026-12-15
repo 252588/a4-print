@@ -180,9 +180,22 @@ if (typeof document !== 'undefined') (() => {
     restore(redoStack.pop()); syncUI();
   });
 
+  $('resetBtn').addEventListener('click', () => {
+    if (!items.length && orientation === 'portrait') return;
+    if (!window.confirm('配置した画像をすべて消して、最初からにしますか？')) return;
+    const before = snapshot();
+    items = [];
+    selectedId = null;
+    orientation = 'portrait';
+    commit(before);
+    syncUI(); draw();
+    toast('リセットしました。「戻す」で元に戻せます');
+  });
+
   function syncUI() {
     $('undoBtn').disabled = !undoStack.length;
     $('redoBtn').disabled = !redoStack.length;
+    $('resetBtn').disabled = !items.length && orientation === 'portrait';
     $('selBar').hidden = !selected();
     $('emptyState').hidden = items.length > 0;
     $('layoutBtn').disabled = !items.length;
