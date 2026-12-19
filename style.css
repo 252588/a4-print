@@ -36,6 +36,7 @@ button:focus-visible { outline: 2px solid #0a84ff; outline-offset: 2px; }
   flex: none;
 }
 .app-name { font-weight: 700; font-size: 17px; letter-spacing: .02em; }
+.version { font-weight: 400; font-size: 11px; color: #999; }
 .top-actions { display: flex; gap: 2px; }
 .top-actions button { font-size: 15px; display: flex; align-items: center; gap: 3px; }
 .btn-label { font-size: 13px; }
@@ -102,7 +103,7 @@ button:focus-visible { outline: 2px solid #0a84ff; outline-offset: 2px; }
   border-top: 1px solid #dddde0;
 }
 #bottombar button {
-  flex: 1; font-size: 15px; font-weight: 600;
+  flex: 1; font-size: 14px; font-weight: 600; white-space: nowrap;
   background: #f2f2f4; border-radius: 12px;
   padding: 10px 4px;
 }

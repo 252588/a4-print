@@ -355,6 +355,43 @@ if (typeof document !== 'undefined') (() => {
     fileInput.value = '';
   });
 
+  /* ----- コピーした画像の貼り付け ----- */
+  $('pasteBtn').addEventListener('click', async () => {
+    if (!navigator.clipboard || !navigator.clipboard.read) {
+      toast('この環境では貼り付けボタンが使えません。長押しの「ペースト」をお試しください', 4000);
+      return;
+    }
+    try {
+      const clipItems = await navigator.clipboard.read();
+      const blobs = [];
+      for (const clipItem of clipItems) {
+        for (const type of clipItem.types) {
+          if (type.startsWith('image/')) {
+            blobs.push(await clipItem.getType(type));
+            break;
+          }
+        }
+      }
+      if (!blobs.length) {
+        toast('コピーされた画像がありません。先に画像をコピーしてください', 3600);
+        return;
+      }
+      addFiles(blobs);
+    } catch (e) {
+      // iOSでは確認ポップアップで許可されなかった場合など
+      toast('貼り付けできませんでした。画像をコピーしてから、もう一度お試しください', 4000);
+    }
+  });
+
+  // キーボードのペースト（iPad等）や長押しペーストにも対応
+  document.addEventListener('paste', (e) => {
+    const files = [...(e.clipboardData ? e.clipboardData.files : [])]
+      .filter((f) => f.type.startsWith('image/'));
+    if (!files.length) return;
+    e.preventDefault();
+    addFiles(files);
+  });
+
   $('layoutBtn').addEventListener('click', () => {
     if (!items.length) return;
     const before = snapshot();

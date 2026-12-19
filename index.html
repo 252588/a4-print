@@ -17,7 +17,7 @@
 </head>
 <body>
 <header id="topbar">
-  <div class="app-name">A4 Print</div>
+  <div class="app-name">A4 Print <span class="version">v3</span></div>
   <div class="top-actions">
     <button id="resetBtn" type="button" aria-label="すべて消して最初から" disabled><span class="btn-label">リセット</span></button>
     <button id="undoBtn" type="button" aria-label="元に戻す" disabled><span aria-hidden="true">↩</span><span class="btn-label">戻す</span></button>
@@ -31,7 +31,7 @@
     <button id="emptyPick" type="button">
       <span class="empty-plus" aria-hidden="true">＋</span>
       <span class="empty-main">写真を選ぶ</span>
-      <span class="empty-sub">複数選択できます。A4に自動で並びます</span>
+      <span class="empty-sub">複数選択できます。コピーした画像は「貼り付け」でも追加できます</span>
     </button>
     <p id="installHint" hidden>Safariの共有ボタン →「ホーム画面に追加」で、アプリとして起動できます</p>
   </div>
@@ -48,6 +48,7 @@
 
 <footer id="bottombar">
   <button id="addBtn" type="button"><span aria-hidden="true">＋</span> 写真追加</button>
+  <button id="pasteBtn" type="button">貼り付け</button>
   <button id="layoutBtn" type="button">自動整列</button>
   <button id="orientBtn" type="button" aria-label="A4の縦横を切り替える">縦 ⇄ 横</button>
   <button id="saveBtn" type="button" class="primary">保存</button>
